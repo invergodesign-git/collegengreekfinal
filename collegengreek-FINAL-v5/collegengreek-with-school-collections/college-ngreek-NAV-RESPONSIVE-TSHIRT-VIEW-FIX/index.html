@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College N Greek | Premium Apparel</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style id="mobile-responsive-fixes">
+    /* Responsive-only safety patch: keeps existing desktop design intact */
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    img,
+    video,
+    canvas,
+    svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 1180px) {
+      .container {
+        width: min(100% - 28px, 1180px) !important;
+      }
+
+      .nav-wrap {
+        gap: 16px !important;
+      }
+
+      .nav-links {
+        gap: 16px !important;
+      }
+
+      .brand h1 {
+        font-size: 21px !important;
+
+      }
+    }
+
+    @media (max-width: 980px) {
+      .site-header {
+        position: sticky !important;
+      }
+
+      .nav-wrap {
+        min-height: auto !important;
+        padding: 14px 0 !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+      }
+
+      .brand {
+        flex: 1 1 auto !important;
+        min-width: 210px !important;
+      }
+
+
+      .logo-image-box,
+      .logo-box {
+        flex: 0 0 auto !important;
+      }
+
+      .nav-design-btn {
+        flex: 0 0 auto !important;
+        padding: 12px 18px !important;
+        white-space: nowrap !important;
+      }
+
+      .nav-links {
+        display: flex !important;
+        order: 3 !important;
+        width: 100% !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        flex-wrap: nowrap !important;
+        gap: 12px !important;
+        padding: 10px 0 2px !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none !important;
+      }
+
+      .nav-links a {
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+        font-size: 14px !important;
+      }
+
+      .hero,
+      .page-hero,
+      .products-hero,
+      .custom-apparel-hero,
+      .design-studio-hero {
+        min-height: 72vh !important;
+      }
+
+      .hero-content,
+      .page-hero-content {
+        padding-top: 72px !important;
+        padding-bottom: 72px !important;
+      }
+
+      .hero h2,
+      .page-hero h2,
+      .custom-apparel-hero h2,
+      .products-hero h2 {
+        font-size: clamp(40px, 8vw, 70px) !important;
+        letter-spacing: -2px !important;
+      }
+
+      .hero p,
+      .page-hero p,
+      .custom-apparel-hero p,
+      .products-hero p,
+      .section-intro {
+        font-size: 17px !important;
+      }
+
+      .section {
+        padding: 72px 0 !important;
+      }
+
+      .products-grid,
+      .product-page-cards,
+      .apparel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+
+      .custom-intro-grid,
+      .process-grid,
+      .option-box-grid,
+      .custom-category-grid,
+      .steps-grid,
+      .checkout-grid,
+      .studio-grid,
+      .contact-custom-box,
+      .customize-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .wide-card {
+        grid-column: auto !important;
+      }
+
+      .product-category-row,
+      .modal-card {
+        grid-template-columns: 1fr !important;
+      }
+
+      .reverse-row .product-category-visual {
+        order: 0 !important;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: calc(100% - 24px) !important;
+      }
+
+      .nav-wrap {
+        gap: 12px !important;
+      }
+
+      .brand {
+        min-width: 0 !important;
+        gap: 10px !important;
+      }
+
+      .brand h1 {
+        font-size: 18px !important;
+        line-height: 1.05 !important;
+      }
+
+      .brand p {
+        font-size: 12px !important;
+        margin-top: 3px !important;
+      }
+
+      .logo-image-box {
+        width: 72px !important;
+        height: 52px !important;
+      }
+
+      .nav-design-btn {
+        padding: 10px 14px !important;
+        font-size: 13px !important;
+      }
+
+      .nav-links {
+        gap: 10px !important;
+      }
+
+      .nav-links a {
+        font-size: 13px !important;
+        padding: 4px 0 !important;
+      }
+
+      .hero,
+      .page-hero,
+      .products-hero,
+      .custom-apparel-hero,
+      .design-studio-hero {
+        min-height: auto !important;
+      }
+
+      .hero-content,
+      .page-hero-content,
+      .custom-apparel-hero .hero-content,
+      .products-hero .hero-content {
+        padding-top: 62px !important;
+        padding-bottom: 62px !important;
+      }
+
+      .hero-cover-image {
+        opacity: 0.24 !important;
+        mix-blend-mode: screen !important;
+      }
+
+      .hero h2,
+      .page-hero h2,
+      .custom-apparel-hero h2,
+      .products-hero h2 {
+        font-size: clamp(34px, 13vw, 52px) !important;
+        line-height: 1 !important;
+        letter-spacing: -1.5px !important;
+      }
+
+      .hero p,
+      .page-hero p,
+      .custom-apparel-hero p,
+      .products-hero p,
+      .section-intro {
+        font-size: 16px !important;
+        line-height: 1.55 !important;
+      }
+
+      .hero-actions,
+      .card-actions {
+        width: 100% !important;
+        gap: 12px !important;
+      }
+
+      .hero-actions .btn,
+      .card-actions .btn,
+      .card-actions a,
+      .product-body .btn,
+      .product-body a.btn {
+        width: 100% !important;
+      }
+
+      .btn {
+        padding: 13px 18px !important;
+        text-align: center !important;
+      }
+
+      .section {
+        padding: 58px 0 !important;
+      }
+
+      .section-head,
+      .centered-head {
+        align-items: flex-start !important;
+        text-align: left !important;
+        flex-direction: column !important;
+        margin-bottom: 32px !important;
+      }
+
+      .section-head h2,
+      .customize-grid h2,
+      .quote-box h2,
+      .contact-custom-box h2,
+      .studio-panel h2 {
+        font-size: clamp(31px, 10vw, 44px) !important;
+        letter-spacing: -1px !important;
+      }
+
+      .products-grid,
+      .product-page-cards,
+      .apparel-grid,
+      .custom-intro-grid,
+      .process-grid,
+      .option-box-grid,
+      .custom-category-grid,
+      .steps-grid,
+      .checkout-grid,
+      .mini-products,
+      .form-row {
+        grid-template-columns: 1fr !important;
+      }
+
+      .product-card,
+      .apparel-card,
+      .custom-category-card,
+      .step-card,
+      .process-card,
+      .option-box,
+      .checkout-card,
+      .request-card,
+      .studio-panel,
+      .mockup-card,
+      .quote-cart {
+        border-radius: 22px !important;
+      }
+
+      .product-body,
+      .apparel-body,
+      .custom-category-card,
+      .step-card,
+      .process-card,
+      .option-box,
+      .checkout-card,
+      .request-card,
+      .studio-panel,
+      .mockup-card {
+        padding: 20px !important;
+      }
+
+      .product-image-slot,
+      .product-image-slot img,
+      .image-placeholder,
+      .apparel-image {
+        height: 260px !important;
+        min-height: 260px !important;
+      }
+
+      .product-category-visual {
+        min-height: 240px !important;
+        border-radius: 22px !important;
+      }
+
+      .product-tools,
+      .quick-estimator div {
+        grid-template-columns: 1fr !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+      }
+
+      .filter-tabs,
+      .apparel-tabs,
+      .color-options {
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+        padding-bottom: 6px !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+
+      .filter-btn,
+      .apparel-tab,
+      .color-dot {
+        flex: 0 0 auto !important;
+      }
+
+      .quick-estimator input {
+        max-width: 100% !important;
+      }
+
+      .modal {
+        padding: 12px !important;
+        align-items: flex-start !important;
+        overflow-y: auto !important;
+      }
+
+      .modal-card {
+        border-radius: 22px !important;
+      }
+
+      .modal-content {
+        padding: 24px 20px !important;
+      }
+
+      .modal-content h2 {
+        font-size: 30px !important;
+      }
+
+      .mockup-product {
+        min-height: 340px !important;
+        border-radius: 32px !important;
+      }
+
+      .quote-box {
+        text-align: left !important;
+      }
+
+      input,
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .container {
+        width: calc(100% - 20px) !important;
+      }
+
+      .brand h1 {
+        font-size: 16px !important;
+      }
+
+      .logo-image-box {
+        width: 62px !important;
+        height: 46px !important;
+      }
+
+      .nav-design-btn {
+        width: 100% !important;
+      }
+
+      .hero h2,
+      .page-hero h2,
+      .custom-apparel-hero h2,
+      .products-hero h2 {
+        font-size: 34px !important;
+      }
+
+      .product-image-slot,
+      .product-image-slot img,
+      .image-placeholder,
+      .apparel-image {
+        height: 230px !important;
+        min-height: 230px !important;
+      }
+    }
+
+    /* Footer*/
+    .premium-footer {
+      background:
+        radial-gradient(circle at top left, rgba(231, 194, 111, 0.14), transparent 34%),
+        linear-gradient(135deg, #090806 0%, #14110d 45%, #070605 100%);
+      border-top: 1px solid rgba(231, 194, 111, 0.24);
+      padding: 70px 0 0;
+      color: #f8f0df;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.8fr 0.8fr;
+      gap: 38px;
+      align-items: flex-start;
+    }
+
+    .footer-logo-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      margin-bottom: 20px;
+    }
+
+    .footer-logo-brand h2 {
+      font-size: 28px;
+      line-height: 1;
+      margin: 0;
+      color: #fff4d7;
+    }
+
+    .footer-logo-brand p {
+      margin: 5px 0 0;
+      color: #d9bd78;
+      font-size: 13px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    .footer-description {
+      max-width: 420px;
+      color: rgba(248, 240, 223, 0.74);
+      line-height: 1.75;
+      margin: 0 0 24px;
+    }
+
+    .footer-cta {
+      display: inline-flex;
+      width: fit-content;
+    }
+
+    .footer-column h3 {
+      color: #f1d28a;
+      font-size: 16px;
+      margin: 0 0 18px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .footer-column a {
+      display: block;
+      color: rgba(248, 240, 223, 0.72);
+      text-decoration: none;
+      margin-bottom: 12px;
+      font-size: 15px;
+      transition: 0.25s ease;
+    }
+
+    .footer-column a:hover {
+      color: #f1d28a;
+      transform: translateX(5px);
+    }
+
+    .footer-bottom {
+      margin-top: 55px;
+      padding: 22px 0;
+      border-top: 1px solid rgba(231, 194, 111, 0.18);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: rgba(248, 240, 223, 0.58);
+      font-size: 14px;
+    }
+
+    .footer-bottom p {
+      margin: 0;
+    }
+
+    @media (max-width: 980px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .premium-footer {
+        padding-top: 52px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .footer-logo-brand h2 {
+        font-size: 23px;
+      }
+
+      .footer-description {
+        font-size: 15px;
+      }
+
+      .footer-column a {
+        font-size: 14px;
+      }
+
+      .footer-bottom {
+        margin-top: 36px;
+        font-size: 13px;
+      }
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      float: right;
+      flex-wrap: wrap;
+    }
+
+    .footer-socials a {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #f8f0df;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(231, 194, 111, 0.36);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      transition: 0.25s ease;
+    }
+
+    .footer-socials a svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .footer-socials a:hover {
+      transform: translateY(-4px);
+      background: linear-gradient(135deg, #d7a84f, #fff0b8, #a87824);
+      color: #120d06;
+      border-color: rgba(255, 232, 170, 0.8);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Greek N College Home">
+        <div class="logo-box logo-image-box">
+          <img src="images/logogreek.png" alt="Greek N College Logo"
+            onerror="this.style.display='none'; this.parentElement.classList.add('show-logo-fallback');" />
+        </div>
+        <div>
+          <h1>College N Greek</h1>
+          <p style="color:#f1d28a;text-align:center;font-size:clamp(15px,7vw,7px);font-weight:900;line-height:1;margin:0 auto;position:relative;width:fit-content;overflow:hidden;background:linear-gradient(90deg,#d7a84f,#fff0b8,#f1d28a,#a87824);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+            Wear
+          </p>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="school-collections.html">School Collections</a>
+        <a href="custom-apparel.html">Custom Apparel</a>
+        <a href="checkout.html">Checkout<span class="nav-cart-badge" style="display:none;">0</span></a>
+        <a href="index.html#quote">Quote</a>
+      </nav>
+      <a href="design-studio.html" class="btn btn-gold nav-design-btn">Design Now</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero transparent-cover-hero">
+      <div class="hero-cover-image">
+        <img src="images/cover image.jpeg" alt="Premium custom sportswear cover" onerror="this.style.display='none';" />
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="eyebrow">Wholesale • Custom Apparel • Premium Quality</span>
+        <h2>Premium Custom <span>Apparel</span></h2>
+        <p>Luxury wholesale apparel for schools, universities, gyms, teams, Greek organizations, and growing brands.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#products">Start Bulk Order</a>
+          <a class="btn btn-outline" href="design-studio.html">Open Design Studio</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="section products-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Product Collection</span>
+            <h2>Wholesale Products</h2>
+          </div>
+          <div class="quote-cart">Quote Cart: <strong id="cartCount">0</strong></div>
+        </div>
+
+        <div class="products-grid">
+          <article class="product-card" data-name="Premium Team Hoodie"
+            data-description="Premium wholesale hoodie with luxury embroidery and custom branding for teams, schools, and Greek organizations.">
+            <div class="product-image-slot hoodie">
+              <img src="images/hoodies.jpeg" alt="Premium Team Hoodie"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            </div>
+            <div class="product-body">
+              <h3>Premium Pullover Hoodie</h3>
+              <p>Minimum order quantity: 25 pieces.</p>
+              <button class="btn btn-outline view-product">View Product</button>
+              <button class="btn btn-gold add-quote">Add To Quote</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-name="Custom Sports Tee"
+            data-description="Soft, durable custom tee option for events, team shops, college apparel, and everyday branded wear.">
+            <div class="product-image-slot tee">
+              <img src="images/tshirt2.jpeg" alt="Custom Sports Tee"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            </div>
+            <div class="product-body">
+              <h3>Custom Sports Tshirts</h3>
+              <p>Minimum order quantity: 25 pieces.</p>
+              <button class="btn btn-outline view-product">View Product</button>
+              <button class="btn btn-gold add-quote">Add To Quote</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-name="Varsity Jacket"
+            data-description="Premium varsity jacket with custom patches, embroidery, colors, and school/team branding.">
+            <div class="product-image-slot jacket">
+              <img src="images/varsity1.jpeg" alt="Varsity Jacket"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            </div>
+            <div class="product-body">
+              <h3>Varsity Premium Jacket</h3>
+              <p>Minimum order quantity: 25 pieces.</p>
+              <button class="btn btn-outline view-product">View Product</button>
+              <button class="btn btn-gold add-quote">Add To Quote</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-name="Athletic Joggers"
+            data-description="Comfortable athletic joggers for teams, college stores, sportswear brands, and bulk custom apparel programs.">
+            <div class="product-image-slot joggers">
+              <img src="images/tracksuit1.jpeg" alt="Athletic Joggers"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            </div>
+            <div class="product-body">
+              <h3>Custom Athletic Tracksuit</h3>
+              <p>Minimum order quantity: 25 pieces.</p>
+              <button class="btn btn-outline view-product">View Product</button>
+              <button class="btn btn-gold add-quote">Add To Quote</button>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 30px;">
+        <a href="products.html" class="btn btn-gold">View All Products</a>
+      </div>
+    </section>
+
+    <section id="customize" class="section customize-section">
+      <div class="container customize-grid">
+        <div>
+          <span class="eyebrow">Design Your Apparel</span>
+          <h2>Custom Design Options</h2>
+          <p>Choose colors, add logos, place text, request embroidery, and build a professional bulk apparel order for
+            your organization.</p>
+        </div>
+        <div class="feature-list">
+          <div>Custom Printing & Embroidery</div>
+          <div>School, Team & Greek Branding</div>
+          <div>Bulk Wholesale Pricing</div>
+          <div>Premium Fabric Quality</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quote" class="section quote-section">
+      <div class="container quote-box">
+        <span class="eyebrow">Get Started</span>
+        <h2>Ready For Your Bulk Order?</h2>
+        <p>Send your apparel type, quantity, sizes, colors, and logo details to receive a custom quote.</p>
+        <a class="btn btn-gold" href="custom-apparel.html">Start Custom Request</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose">×</button>
+      <div class="modal-image" id="modalImage">Product</div>
+      <div class="modal-content">
+        <h2 id="modalTitle">Product Name</h2>
+        <p id="modalDescription">Product details</p>
+        <ul>
+          <li>Minimum Order Quantity: 25</li>
+          <li>Custom Printing & Embroidery</li>
+          <li>Premium Fabric Quality</li>
+        </ul>
+        <button class="btn btn-gold" id="modalAdd">Add To Quote</button>
+      </div>
+    </div>
+  </div>
+  <footer class="site-footer premium-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand footer-logo-brand" href="index.html" aria-label="College N Greek Home">
+          <div class="logo-box logo-image-box">
+            <img src="images/logogreek.png" alt="College N Greek Logo"
+              onerror="this.style.display='none'; this.parentElement.classList.add('show-logo-fallback');" />
+          </div>
+          <div>
+            <h2>College N Greek</h2>
+            <p>Premium Apparel</p>
+          </div>
+        </a>
+
+        <p class="footer-description">
+          Luxury wholesale apparel for schools, universities, teams, Greek organizations,
+          fitness brands, and custom clothing businesses.
+        </p>
+        <br />
+
+        <a href="design-studio.html" class="btn btn-gold footer-cta">Open Design Studio</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="school-collections.html">School Collections</a>
+        <a href="custom-apparel.html">Custom Apparel</a>
+        <a href="checkout.html">Checkout<span class="nav-cart-badge" style="display:none;">0</span></a>
+        <a href="index.html#quote">Request Quote</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Products</h3>
+        <a href="design-studio.html">Custom T-Shirts</a>
+        <a href="design-studio.html">Premium Hoodies</a>
+        <a href="design-studio.html">Varsity Jackets</a>
+        <a href="design-studio.html">Polo Shirts</a>
+        <a href="design-studio.html">Caps & Hats</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Custom Services</h3>
+        <a href="custom-apparel.html">Bulk Orders</a>
+        <a href="custom-apparel.html">Greek Apparel</a>
+        <a href="custom-apparel.html">Embroidery</a>
+        <a href="custom-apparel.html">Printing</a>
+        <div class="footer-socials">
+          <a href="https://facebook.com/YOURPAGE" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.92 3.78-3.92 1.1 0 2.24.2 2.24.2v2.48H15.2c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22C18.34 21.24 22 17.08 22 12.06z" />
+            </svg>
+          </a>
+
+          <a href="https://wa.me/YOURNUMBER" target="_blank" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.52 3.48A11.8 11.8 0 0 0 12.13 0C5.61 0 .31 5.3.31 11.82c0 2.08.54 4.12 1.58 5.91L.21 23.88l6.3-1.65a11.82 11.82 0 0 0 5.62 1.43h.01c6.52 0 11.82-5.3 11.82-11.82 0-3.16-1.23-6.13-3.44-8.36zM12.14 21.66h-.01a9.83 9.83 0 0 1-5.01-1.37l-.36-.21-3.74.98 1-3.65-.24-.38a9.79 9.79 0 0 1-1.5-5.21c0-5.42 4.42-9.84 9.85-9.84a9.8 9.8 0 0 1 6.96 2.89 9.78 9.78 0 0 1 2.88 6.96c0 5.43-4.42 9.83-9.83 9.83zm5.39-7.36c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z" />
+            </svg>
+          </a>
+
+          <a href="https://instagram.com/YOURUSERNAME" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-2.35a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z" />
+            </svg>
+          </a>
+
+          <a href="https://x.com/YOURUSERNAME" target="_blank" aria-label="X">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M18.9 2H22l-6.78 7.75L23.2 22h-6.24l-4.89-6.39L6.48 22H3.37l7.25-8.29L2.96 2h6.4l4.42 5.84L18.9 2zm-1.09 17.84h1.72L8.41 4.05H6.56l11.25 15.79z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+
+    <br />
+    <div class="container footer-bottom">
+      <p>© 2026 College N Greek. Premium wholesale sportswear.</p>
+      <p>Designed for custom apparel, bulk orders, and luxury brand presentation.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

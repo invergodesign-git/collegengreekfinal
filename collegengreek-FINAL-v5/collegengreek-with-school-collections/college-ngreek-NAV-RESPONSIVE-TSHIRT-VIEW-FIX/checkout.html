@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout | College N Greek</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+        .checkout-hero {
+            min-height: 58vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: #07111f;
+            color: #fff;
+        }
+
+        .checkout-cover-image {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .checkout-cover-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.38;
+            filter: saturate(0.95) contrast(1.08);
+            transform: scale(1.04);
+            animation: slowZoom 9s ease-in-out infinite alternate;
+        }
+
+        .checkout-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, rgba(5, 12, 25, 0.96), rgba(5, 12, 25, 0.76), rgba(5, 12, 25, 0.35)),
+                radial-gradient(circle at 78% 35%, rgba(214, 177, 95, 0.28), transparent 34%);
+            z-index: 1;
+        }
+
+        .checkout-hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 82px 0;
+            max-width: 760px;
+            animation: fadeUp 0.85s ease both;
+        }
+
+        .checkout-hero h2 {
+            font-size: clamp(42px, 6vw, 74px);
+            line-height: 0.98;
+            margin: 14px 0 18px;
+        }
+
+        .checkout-hero h2 span {
+            color: #d6b15f;
+        }
+
+        .checkout-hero p {
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 690px;
+        }
+
+        .checkout-shell {
+            background: linear-gradient(180deg, #dbd5c4 0%, #e4cf8b 45%, #f8f1df 100%);
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .checkout-card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(214, 177, 95, 0.24);
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: 0 24px 70px rgba(7, 17, 31, 0.10);
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .checkout-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #d6b15f, #f6df9f, #d6b15f);
+        }
+
+        .checkout-card h3 {
+            color: #07111f;
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        .checkout-card p.muted {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 94px 1fr auto;
+            gap: 16px;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(7, 17, 31, 0.08);
+        }
+
+        .cart-item:last-child {
+            border-bottom: 0;
+        }
+
+        .cart-image {
+            width: 94px;
+            height: 94px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #f5ead2, #fff9ef);
+            border: 1px dashed rgba(214, 177, 95, 0.75);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            color: #9b792e;
+            font-size: 12px;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        .cart-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-info h4 {
+            font-size: 18px;
+            color: #07111f;
+            margin-bottom: 6px;
+        }
+
+        .cart-info p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .qty-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8f1df;
+            padding: 7px 10px;
+            border-radius: 999px;
+        }
+
+        .qty-box button {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 0;
+            background: #07111f;
+            color: #fff;
+            cursor: pointer;
+            font-weight: 900;
+            transition: 0.25s ease;
+        }
+
+        .qty-box button:hover {
+            transform: scale(1.08);
+            background: #d6b15f;
+            color: #07111f;
+        }
+
+        .qty-box span {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 900;
+            color: #07111f;
+        }
+
+        .cart-price {
+            text-align: right;
+        }
+
+        .cart-price strong {
+            display: block;
+            color: #07111f;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .remove-btn {
+            border: 0;
+            background: transparent;
+            color: #b3261e;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .empty-cart {
+            background: #fff8e8;
+            border: 1px dashed rgba(214, 177, 95, 0.85);
+            border-radius: 22px;
+            padding: 28px;
+            text-align: center;
+            color: #6b5523;
+            line-height: 1.6;
+        }
+
+        .checkout-form {
+            display: grid;
+            gap: 15px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .field label {
+            display: block;
+            font-weight: 800;
+            color: #07111f;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            border: 1px solid rgba(7, 17, 31, 0.14);
+            border-radius: 16px;
+            padding: 14px 15px;
+            font: inherit;
+            outline: none;
+            background: #fff;
+            transition: 0.25s ease;
+        }
+
+        .field textarea {
+            min-height: 112px;
+            resize: vertical;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: #d6b15f;
+            box-shadow: 0 0 0 4px rgba(214, 177, 95, 0.15);
+        }
+
+        .summary-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(7, 17, 31, 0.08);
+            color: #555;
+        }
+
+        .summary-line strong {
+            color: #07111f;
+        }
+
+        .summary-line.total {
+            border: 0;
+            font-size: 23px;
+            font-weight: 900;
+            padding-top: 20px;
+            color: #07111f;
+        }
+
+        .payment-list {
+            display: grid;
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            border-radius: 18px;
+            border: 1px solid rgba(7, 17, 31, 0.12);
+            background: #fff;
+            cursor: pointer;
+            transition: 0.25s ease;
+            font-weight: 800;
+            color: #07111f;
+        }
+
+        .payment-option:hover,
+        .payment-option:has(input:checked) {
+            border-color: #d6b15f;
+            background: #fff8e8;
+            transform: translateY(-2px);
+        }
+
+        .payment-option input {
+            width: auto;
+        }
+
+        .secure-note {
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 18px;
+            background: #f8f1df;
+            color: #604917;
+            line-height: 1.55;
+            font-size: 14px;
+            border: 1px solid rgba(214, 177, 95, 0.25);
+        }
+
+        .checkout-actions {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .order-success {
+            display: none;
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 18px;
+            background: #e9f8ed;
+            color: #155724;
+            font-weight: 800;
+            line-height: 1.5;
+        }
+
+        .cart-toast {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            background: #07111f;
+            color: #fff;
+            border: 1px solid rgba(214, 177, 95, 0.45);
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.26);
+            padding: 16px 20px;
+            border-radius: 18px;
+            display: none;
+            z-index: 9999;
+            animation: toastIn 0.35s ease both;
+        }
+
+        .mini-products {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .mini-product {
+            border: 1px solid rgba(214, 177, 95, 0.25);
+            background: #fff8e8;
+            border-radius: 18px;
+            padding: 14px;
+            transition: 0.25s ease;
+        }
+
+        .mini-product:hover {
+            transform: translateY(-4px);
+        }
+
+        .mini-product h4 {
+            color: #07111f;
+            margin-bottom: 6px;
+        }
+
+        .mini-product p {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slowZoom {
+            from {
+                transform: scale(1.04);
+            }
+
+            to {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 980px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mini-products {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 680px) {
+
+            .form-row,
+            .mini-products {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-item {
+                grid-template-columns: 78px 1fr;
+            }
+
+            .cart-image {
+                width: 78px;
+                height: 78px;
+            }
+
+            .cart-price {
+                grid-column: 1 / -1;
+                text-align: left;
+            }
+        }
+    </style>
+
+    <style id="mobile-responsive-fixes">
+        /* Responsive-only safety patch: keeps existing desktop design intact */
+        html,
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        img,
+        video,
+        canvas,
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        @media (max-width: 1180px) {
+            .container {
+                width: min(100% - 28px, 1180px) !important;
+            }
+
+            .nav-wrap {
+                gap: 16px !important;
+            }
+
+            .nav-links {
+                gap: 16px !important;
+            }
+
+            .brand h1 {
+                font-size: 21px !important;
+            }
+        }
+
+        @media (max-width: 980px) {
+            .site-header {
+                position: sticky !important;
+            }
+
+            .nav-wrap {
+                min-height: auto !important;
+                padding: 14px 0 !important;
+                flex-wrap: wrap !important;
+                align-items: center !important;
+            }
+
+            .brand {
+                flex: 1 1 auto !important;
+                min-width: 210px !important;
+            }
+
+            .logo-image-box,
+            .logo-box {
+                flex: 0 0 auto !important;
+            }
+
+            .nav-design-btn {
+                flex: 0 0 auto !important;
+                padding: 12px 18px !important;
+                white-space: nowrap !important;
+            }
+
+            .nav-links {
+                display: flex !important;
+                order: 3 !important;
+                width: 100% !important;
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                flex-wrap: nowrap !important;
+                gap: 12px !important;
+                padding: 10px 0 2px !important;
+                -webkit-overflow-scrolling: touch !important;
+                scrollbar-width: none !important;
+            }
+
+            .nav-links::-webkit-scrollbar {
+                display: none !important;
+            }
+
+            .nav-links a {
+                flex: 0 0 auto !important;
+                white-space: nowrap !important;
+                font-size: 14px !important;
+            }
+
+            .hero,
+            .page-hero,
+            .products-hero,
+            .custom-apparel-hero,
+            .design-studio-hero {
+                min-height: 72vh !important;
+            }
+
+            .hero-content,
+            .page-hero-content {
+                padding-top: 72px !important;
+                padding-bottom: 72px !important;
+            }
+
+            .hero h2,
+            .page-hero h2,
+            .custom-apparel-hero h2,
+            .products-hero h2 {
+                font-size: clamp(40px, 8vw, 70px) !important;
+                letter-spacing: -2px !important;
+            }
+
+            .hero p,
+            .page-hero p,
+            .custom-apparel-hero p,
+            .products-hero p,
+            .section-intro {
+                font-size: 17px !important;
+            }
+
+            .section {
+                padding: 72px 0 !important;
+            }
+
+            .products-grid,
+            .product-page-cards,
+            .apparel-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+
+            .custom-intro-grid,
+            .process-grid,
+            .option-box-grid,
+            .custom-category-grid,
+            .steps-grid,
+            .checkout-grid,
+            .studio-grid,
+            .contact-custom-box,
+            .customize-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .wide-card {
+                grid-column: auto !important;
+            }
+
+            .product-category-row,
+            .modal-card {
+                grid-template-columns: 1fr !important;
+            }
+
+            .reverse-row .product-category-visual {
+                order: 0 !important;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .container {
+                width: calc(100% - 24px) !important;
+            }
+
+            .nav-wrap {
+                gap: 12px !important;
+            }
+
+            .brand {
+                min-width: 0 !important;
+                gap: 10px !important;
+            }
+
+            .brand h1 {
+                font-size: 18px !important;
+                line-height: 1.05 !important;
+            }
+
+            .brand p {
+                font-size: 12px !important;
+                margin-top: 3px !important;
+            }
+
+            .logo-image-box {
+                width: 72px !important;
+                height: 52px !important;
+            }
+
+            .nav-design-btn {
+                padding: 10px 14px !important;
+                font-size: 13px !important;
+            }
+
+            .nav-links {
+                gap: 10px !important;
+            }
+
+            .nav-links a {
+                font-size: 13px !important;
+                padding: 4px 0 !important;
+            }
+
+            .hero,
+            .page-hero,
+            .products-hero,
+            .custom-apparel-hero,
+            .design-studio-hero {
+                min-height: auto !important;
+            }
+
+            .hero-content,
+            .page-hero-content,
+            .custom-apparel-hero .hero-content,
+            .products-hero .hero-content {
+                padding-top: 62px !important;
+                padding-bottom: 62px !important;
+            }
+
+            .hero-cover-image {
+                opacity: 0.24 !important;
+                mix-blend-mode: screen !important;
+            }
+
+            .hero h2,
+            .page-hero h2,
+            .custom-apparel-hero h2,
+            .products-hero h2 {
+                font-size: clamp(34px, 13vw, 52px) !important;
+                line-height: 1 !important;
+                letter-spacing: -1.5px !important;
+            }
+
+            .hero p,
+            .page-hero p,
+            .custom-apparel-hero p,
+            .products-hero p,
+            .section-intro {
+                font-size: 16px !important;
+                line-height: 1.55 !important;
+            }
+
+            .hero-actions,
+            .card-actions {
+                width: 100% !important;
+                gap: 12px !important;
+            }
+
+            .hero-actions .btn,
+            .card-actions .btn,
+            .card-actions a,
+            .product-body .btn,
+            .product-body a.btn {
+                width: 100% !important;
+            }
+
+            .btn {
+                padding: 13px 18px !important;
+                text-align: center !important;
+            }
+
+            .section {
+                padding: 58px 0 !important;
+            }
+
+            .section-head,
+            .centered-head {
+                align-items: flex-start !important;
+                text-align: left !important;
+                flex-direction: column !important;
+                margin-bottom: 32px !important;
+            }
+
+            .section-head h2,
+            .customize-grid h2,
+            .quote-box h2,
+            .contact-custom-box h2,
+            .studio-panel h2 {
+                font-size: clamp(31px, 10vw, 44px) !important;
+                letter-spacing: -1px !important;
+            }
+
+            .products-grid,
+            .product-page-cards,
+            .apparel-grid,
+            .custom-intro-grid,
+            .process-grid,
+            .option-box-grid,
+            .custom-category-grid,
+            .steps-grid,
+            .checkout-grid,
+            .mini-products,
+            .form-row {
+                grid-template-columns: 1fr !important;
+            }
+
+            .product-card,
+            .apparel-card,
+            .custom-category-card,
+            .step-card,
+            .process-card,
+            .option-box,
+            .checkout-card,
+            .request-card,
+            .studio-panel,
+            .mockup-card,
+            .quote-cart {
+                border-radius: 22px !important;
+            }
+
+            .product-body,
+            .apparel-body,
+            .custom-category-card,
+            .step-card,
+            .process-card,
+            .option-box,
+            .checkout-card,
+            .request-card,
+            .studio-panel,
+            .mockup-card {
+                padding: 20px !important;
+            }
+
+            .product-image-slot,
+            .product-image-slot img,
+            .image-placeholder,
+            .apparel-image {
+                height: 260px !important;
+                min-height: 260px !important;
+            }
+
+            .product-category-visual {
+                min-height: 240px !important;
+                border-radius: 22px !important;
+            }
+
+            .product-tools,
+            .quick-estimator div {
+                grid-template-columns: 1fr !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+            }
+
+            .filter-tabs,
+            .apparel-tabs,
+            .color-options {
+                overflow-x: auto !important;
+                flex-wrap: nowrap !important;
+                padding-bottom: 6px !important;
+                -webkit-overflow-scrolling: touch !important;
+            }
+
+            .filter-btn,
+            .apparel-tab,
+            .color-dot {
+                flex: 0 0 auto !important;
+            }
+
+            .quick-estimator input {
+                max-width: 100% !important;
+            }
+
+            .modal {
+                padding: 12px !important;
+                align-items: flex-start !important;
+                overflow-y: auto !important;
+            }
+
+            .modal-card {
+                border-radius: 22px !important;
+            }
+
+            .modal-content {
+                padding: 24px 20px !important;
+            }
+
+            .modal-content h2 {
+                font-size: 30px !important;
+            }
+
+            .mockup-product {
+                min-height: 340px !important;
+                border-radius: 32px !important;
+            }
+
+            .quote-box {
+                text-align: left !important;
+            }
+
+            input,
+            select,
+            textarea {
+                font-size: 16px !important;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .container {
+                width: calc(100% - 20px) !important;
+            }
+
+            .brand h1 {
+                font-size: 16px !important;
+            }
+
+            .logo-image-box {
+                width: 62px !important;
+                height: 46px !important;
+            }
+
+            .nav-design-btn {
+                width: 100% !important;
+            }
+
+            .hero h2,
+            .page-hero h2,
+            .custom-apparel-hero h2,
+            .products-hero h2 {
+                font-size: 34px !important;
+            }
+
+            .product-image-slot,
+            .product-image-slot img,
+            .image-placeholder,
+            .apparel-image {
+                height: 230px !important;
+                min-height: 230px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="brand" href="index.html" aria-label="Greek N College Home">
+                <div class="logo-box logo-image-box">
+                    <img src="images/logogreek.png" alt="Greek N College Logo"
+                        onerror="this.style.display='none'; this.parentElement.classList.add('show-logo-fallback');" />
+                </div>
+                <div>
+                    <h1>College N Greek</h1>
+                    <p class="shine-text"
+                        style="color:#f1d28a;text-align:center;font-size:clamp(15px,7vw,7px);font-weight:900;line-height:1;margin:0 auto;position:relative;width:fit-content;overflow:hidden;background:linear-gradient(90deg,#d7a84f,#fff0b8,#f1d28a,#a87824);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+                        Wear
+                    </p>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+        <a href="school-collections.html">School Collections</a>
+                <a href="custom-apparel.html">Custom Apparel</a>
+                <a href="checkout.html">Checkout<span class="nav-cart-badge" style="display:none;">0</span></a>
+                <a href="index.html#quote">Quote</a>
+            </nav>
+
+            <a href="design-studio.html" class="btn btn-gold nav-design-btn">Design Now</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero transparent-cover-hero products-hero">
+            <div class="hero-cover-image">
+                <img src="images/cover image.jpeg" alt="Premium custom sportswear cover"
+                    onerror="this.style.display='none';" />
+            </div>
+
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-content">
+                <span class="eyebrow">Jackets • T-Shirts • Hoodies</span>
+                <h2>Review Your <span>Custom Order</span></h2>
+                <p>
+                    Check your selected products, confirm quantities, add your shipping details, and submit your apparel
+                    request.
+                    We will review your order and prepare the final quote for your custom clothing.
+                </p>
+            </div>
+        </section>
+
+        <section class="section checkout-shell">
+            <div class="container checkout-grid">
+                <section class="checkout-card reveal">
+                    <span class="eyebrow">Quote Cart</span>
+                    <h3>Your Selected Products</h3>
+                    <p class="muted">Items added from your product cards will appear here. You can update quantity or
+                        remove items before submitting.</p>
+                    <div id="cartItems"></div>
+                </section>
+
+                <aside class="checkout-card reveal">
+                    <span class="eyebrow">Order Summary</span>
+                    <h3>Estimated Total</h3>
+
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <strong id="subtotal">$0.00</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>Shipping Estimate</span>
+                        <strong id="shipping">$0.00</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>Estimated Tax</span>
+                        <strong id="tax">$0.00</strong>
+                    </div>
+                    <div class="summary-line total">
+                        <span>Total</span>
+                        <strong id="total">$0.00</strong>
+                    </div>
+
+                    <div class="secure-note">
+                        For real payment, connect Stripe, PayPal, Square, or WooCommerce checkout. This page is
+                        frontend-ready and perfect for demo/order request flow.
+                    </div>
+
+                    <div class="mini-products">
+                        <div class="mini-product">
+                            <h4>Premium Hoodie</h4>
+                            <p>MOQ 25 pieces</p>
+                            <button class="btn btn-gold quick-add" data-name="Premium Hoodie" data-category="Hoodie"
+                                data-price="35" data-image="images/hoodie1.jpeg">Add</button>
+                        </div>
+                        <div class="mini-product">
+                            <h4>Custom Tracksuit</h4>
+                            <p>MOQ 25 pieces</p>
+                            <button class="btn btn-gold quick-add" data-name="Custom Athletic Tracksuit"
+                                data-category="Tracksuit" data-price="48"
+                                data-image="images/track suit.jpeg">Add</button>
+                        </div>
+                    </div>
+                </aside>
+
+                <section class="checkout-card reveal" id="checkout-form">
+                    <span class="eyebrow">Shipping Details</span>
+                    <h3>Customer Information</h3>
+
+                    <form class="checkout-form" id="checkoutForm">
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" placeholder="First name" required />
+                            </div>
+                            <div class="field">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" placeholder="Last name" required />
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" placeholder="email@example.com" required />
+                            </div>
+                            <div class="field">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" placeholder="Phone number" required />
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="address">Full Shipping Address</label>
+                            <textarea id="address" placeholder="Street address, city, state, ZIP code..."
+                                required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="delivery">Delivery Type</label>
+                                <select id="delivery">
+                                    <option>Standard Delivery</option>
+                                    <option>Rush Delivery</option>
+                                    <option>Pickup / Local Delivery</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="orderType">Order Type</label>
+                                <select id="orderType">
+                                    <option>Custom Apparel Order</option>
+                                    <option>Bulk School Order</option>
+                                    <option>Greek Organization Order</option>
+                                    <option>Team / Sportswear Order</option>
+                                    <option>Wholesale Brand Order</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="notes">Design / Size Notes</label>
+                            <textarea id="notes"
+                                placeholder="Add size breakdown, apparel colors, design placement, embroidery/printing notes..."></textarea>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="checkout-card reveal">
+                    <span class="eyebrow">Payment Options</span>
+                    <h3>Payment Method</h3>
+
+                    <div class="payment-list">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="Card Payment" checked />
+                            Card Payment
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="PayPal" />
+                            PayPal
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="Invoice / Quote First" />
+                            Invoice / Quote First
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="Manual Payment" />
+                            Manual Payment
+                        </label>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="cardName">Name on Card</label>
+                            <input type="text" id="cardName" placeholder="Demo field" />
+                        </div>
+                        <div class="field">
+                            <label for="cardNumber">Card Number</label>
+                            <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" />
+                        </div>
+                    </div>
+
+                    <div class="form-row" style="margin-top:14px;">
+                        <div class="field">
+                            <label for="expiry">Expiry</label>
+                            <input type="text" id="expiry" placeholder="MM/YY" />
+                        </div>
+                        <div class="field">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123" />
+                        </div>
+                    </div>
+
+                    <div class="checkout-actions">
+                        <button class="btn btn-gold" id="placeOrderBtn">Place Order / Submit Request</button>
+                        <button class="btn btn-outline" id="clearCartBtn">Clear Cart</button>
+                    </div>
+
+                    <div class="order-success" id="orderSuccess">
+                        Order request submitted successfully. Your quote cart has been cleared.
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <div class="cart-toast" id="cartToast">Item added to cart.</div>
+
+    <footer class="site-footer premium-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="brand footer-logo-brand" href="index.html" aria-label="College N Greek Home">
+                    <div class="logo-box logo-image-box">
+                        <img src="images/logogreek.png" alt="College N Greek Logo"
+                            onerror="this.style.display='none'; this.parentElement.classList.add('show-logo-fallback');" />
+                    </div>
+                    <div>
+                        <h2>College N Greek</h2>
+                        <p>Premium Apparel</p>
+                    </div>
+                </a>
+
+                <p class="footer-description">
+                    Luxury wholesale apparel for schools, universities, teams, Greek organizations,
+                    fitness brands, and custom clothing businesses.
+                </p>
+                <br />
+
+                <a href="design-studio.html" class="btn btn-gold footer-cta">Open Design Studio</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+        <a href="school-collections.html">School Collections</a>
+                <a href="custom-apparel.html">Custom Apparel</a>
+                <a href="checkout.html">Checkout<span class="nav-cart-badge" style="display:none;">0</span></a>
+                <a href="index.html#quote">Request Quote</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Products</h3>
+                <a href="design-studio.html">Custom T-Shirts</a>
+                <a href="design-studio.html">Premium Hoodies</a>
+                <a href="design-studio.html">Varsity Jackets</a>
+                <a href="design-studio.html">Polo Shirts</a>
+                <a href="design-studio.html">Caps & Hats</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Custom Services</h3>
+                <a href="custom-apparel.html">Bulk Orders</a>
+                <a href="custom-apparel.html">Greek Apparel</a>
+                <a href="custom-apparel.html">Embroidery</a>
+                <a href="custom-apparel.html">Printing</a>
+                <div class="footer-socials">
+                    <a href="https://facebook.com/YOURPAGE" target="_blank" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.92 3.78-3.92 1.1 0 2.24.2 2.24.2v2.48H15.2c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22C18.34 21.24 22 17.08 22 12.06z" />
+                        </svg>
+                    </a>
+
+                    <a href="https://wa.me/YOURNUMBER" target="_blank" aria-label="WhatsApp">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M20.52 3.48A11.8 11.8 0 0 0 12.13 0C5.61 0 .31 5.3.31 11.82c0 2.08.54 4.12 1.58 5.91L.21 23.88l6.3-1.65a11.82 11.82 0 0 0 5.62 1.43h.01c6.52 0 11.82-5.3 11.82-11.82 0-3.16-1.23-6.13-3.44-8.36zM12.14 21.66h-.01a9.83 9.83 0 0 1-5.01-1.37l-.36-.21-3.74.98 1-3.65-.24-.38a9.79 9.79 0 0 1-1.5-5.21c0-5.42 4.42-9.84 9.85-9.84a9.8 9.8 0 0 1 6.96 2.89 9.78 9.78 0 0 1 2.88 6.96c0 5.43-4.42 9.83-9.83 9.83zm5.39-7.36c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z" />
+                        </svg>
+                    </a>
+
+                    <a href="https://instagram.com/YOURUSERNAME" target="_blank" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-2.35a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z" />
+                        </svg>
+                    </a>
+
+                    <a href="https://x.com/YOURUSERNAME" target="_blank" aria-label="X">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M18.9 2H22l-6.78 7.75L23.2 22h-6.24l-4.89-6.39L6.48 22H3.37l7.25-8.29L2.96 2h6.4l4.42 5.84L18.9 2zm-1.09 17.84h1.72L8.41 4.05H6.56l11.25 15.79z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <br />
+        <div class="container footer-bottom">
+            <p>© 2026 College N Greek. Premium wholesale sportswear.</p>
+            <p>Designed for custom apparel, bulk orders, and luxury brand presentation.</p>
+        </div>
+    </footer>
+
+    <script>
+        (() => {
+            const CART_KEY = "cng_cart";
+
+            function escapeHTML(value) {
+                return String(value ?? '').replace(/[&<>'"]/g, ch => ({
+                    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+                }[ch]));
+            }
+
+            function getCart() {
+                try {
+                    const stored = localStorage.getItem(CART_KEY);
+                    return stored ? JSON.parse(stored) : [];
+                } catch(e) { return []; }
+            }
+
+            function saveCart(cart) {
+                localStorage.setItem(CART_KEY, JSON.stringify(cart));
+                updateCheckoutBadge();
+                if (typeof window.updateNavCartBadge === 'function') window.updateNavCartBadge();
+            }
+
+            function money(value) {
+                return "$" + Number(value || 0).toFixed(2);
+            }
+
+            function itemPrice(item) {
+                return Number(item.price || 0);
+            }
+
+            function isQuoteOnly(item) {
+                return Boolean(item.quoteOnly) || itemPrice(item) <= 0;
+            }
+
+            function updateCheckoutBadge() {
+                const count = getCart().reduce((s, i) => s + Number(i.qty || 1), 0);
+                document.querySelectorAll('.nav-cart-badge').forEach(el => {
+                    el.textContent = count;
+                    el.style.display = count ? 'inline-flex' : 'none';
+                });
+            }
+
+            function showToast(message) {
+                const toast = document.getElementById("cartToast");
+                if (!toast) return;
+                toast.textContent = message;
+                toast.style.display = "block";
+                setTimeout(() => toast.style.display = "none", 2200);
+            }
+
+            function renderCart() {
+                const cart = getCart();
+                const cartItems = document.getElementById("cartItems");
+                if (!cartItems) return;
+
+                if (!cart.length) {
+                    cartItems.innerHTML = `
+                        <div class="empty-cart">
+                            Your quote cart is empty.<br>
+                            Go to Products or School Collections and add items first.
+                        </div>
+                    `;
+                    updateSummary();
+                    updateCheckoutBadge();
+                    return;
+                }
+
+                cartItems.innerHTML = cart.map(item => {
+                    const quoteOnly = isQuoteOnly(item);
+                    const name = escapeHTML(item.name || 'Apparel Item');
+                    const category = escapeHTML(item.category || 'Apparel');
+                    const image = escapeHTML(item.image || '');
+                    const unitLabel = quoteOnly ? 'Quote Required' : `${money(itemPrice(item))} each`;
+                    const totalLabel = quoteOnly ? 'Quote Required' : money(itemPrice(item) * Number(item.qty || 1));
+
+                    return `
+                        <div class="cart-item">
+                            <div class="cart-image" style="background:#0d1830;border-radius:12px;overflow:hidden;min-height:90px;display:flex;align-items:center;justify-content:center;">
+                                ${image ? `<img src="${image}" alt="${name}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='<div style=\'text-align:center;color:#f6c84f;font-size:11px;padding:8px;\'>${category}</div>';" />` : `<div style="text-align:center;color:#f6c84f;font-size:11px;padding:8px;">${category}</div>`}
+                            </div>
+                            <div class="cart-info">
+                                <h4>${name}</h4>
+                                <p>${category} &bull; ${unitLabel}</p>
+                                <div class="qty-box">
+                                    <button type="button" onclick="changeQty(${Number(item.id)}, -1)">−</button>
+                                    <span>${Number(item.qty || 1)}</span>
+                                    <button type="button" onclick="changeQty(${Number(item.id)}, 1)">+</button>
+                                </div>
+                            </div>
+                            <div class="cart-price">
+                                <strong>${totalLabel}</strong>
+                                <button class="remove-btn" type="button" onclick="removeItem(${Number(item.id)})">Remove</button>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+                updateSummary();
+                updateCheckoutBadge();
+            }
+
+            function updateSummary() {
+                const cart = getCart();
+                const pricedItems = cart.filter(item => !isQuoteOnly(item));
+                const subtotal = pricedItems.reduce((sum, item) => sum + itemPrice(item) * Number(item.qty || 1), 0);
+                const shipping = pricedItems.length ? 25 : 0;
+                const tax = subtotal * 0.07;
+                const total = subtotal + shipping + tax;
+
+                document.getElementById("subtotal").textContent = money(subtotal);
+                document.getElementById("shipping").textContent = money(shipping);
+                document.getElementById("tax").textContent = money(tax);
+                document.getElementById("total").textContent = money(total);
+            }
+
+            function changeQty(id, amount) {
+                const cart = getCart().map(item => {
+                    if (Number(item.id) === Number(id)) {
+                        return { ...item, qty: Math.max(1, Number(item.qty || 1) + Number(amount)) };
+                    }
+                    return item;
+                });
+                saveCart(cart);
+                renderCart();
+            }
+
+            function removeItem(id) {
+                const cart = getCart().filter(item => Number(item.id) !== Number(id));
+                saveCart(cart);
+                renderCart();
+                showToast("Item removed from cart.");
+            }
+
+            function addItem(product) {
+                const cart = getCart();
+                const numericPrice = Number(product.price || 0);
+                const quoteOnly = !Number.isFinite(numericPrice) || numericPrice <= 0;
+                const existing = cart.find(item => item.name === product.name && item.category === product.category && Boolean(item.quoteOnly) === quoteOnly);
+                const startQty = product.qty ? Number(product.qty) : 1;
+
+                if (existing) {
+                    existing.qty = Number(existing.qty || 1) + startQty;
+                    if (!existing.image && product.image) existing.image = product.image;
+                } else {
+                    cart.push({
+                        id: Date.now() + Math.floor(Math.random() * 1000),
+                        name: product.name,
+                        category: product.category || 'Apparel',
+                        price: quoteOnly ? 0 : numericPrice,
+                        qty: startQty,
+                        image: product.image || '',
+                        quoteOnly
+                    });
+                }
+
+                saveCart(cart);
+                renderCart();
+                showToast(product.name + " added to cart.");
+            }
+
+            document.querySelectorAll(".quick-add").forEach(button => {
+                button.addEventListener("click", () => {
+                    addItem({
+                        name: button.dataset.name,
+                        category: button.dataset.category,
+                        price: button.dataset.price,
+                        image: button.dataset.image
+                    });
+                });
+            });
+
+            document.getElementById("clearCartBtn")?.addEventListener("click", () => {
+                saveCart([]);
+                renderCart();
+                showToast("Cart cleared.");
+            });
+
+            document.getElementById("placeOrderBtn")?.addEventListener("click", () => {
+                const form = document.getElementById("checkoutForm");
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    return;
+                }
+
+                const cart = getCart();
+                if (!cart.length) {
+                    showToast("Please add at least one product before submitting.");
+                    return;
+                }
+
+                const firstName = document.getElementById("firstName").value;
+                const lastName = document.getElementById("lastName").value;
+                const email = document.getElementById("email").value;
+                const phone = document.getElementById("phone").value;
+                const address = document.getElementById("address").value;
+                const delivery = document.getElementById("delivery").value;
+                const orderType = document.getElementById("orderType").value;
+                const notes = document.getElementById("notes").value;
+                const paymentMethod = document.querySelector('input[name="payment"]:checked')?.value || 'Card';
+
+                const pricedItems = cart.filter(item => !isQuoteOnly(item));
+                const subtotal = pricedItems.reduce((s, i) => s + itemPrice(i) * Number(i.qty || 1), 0);
+                const shipping = pricedItems.length ? 25 : 0;
+                const tax = subtotal * 0.07;
+                const total = subtotal + shipping + tax;
+                const itemLines = cart.map(i => {
+                    const qty = Number(i.qty || 1);
+                    if (isQuoteOnly(i)) return `${i.name} x${qty} — Quote Required (${i.category || 'Apparel'})`;
+                    return `${i.name} x${qty} @ ${money(itemPrice(i))} = ${money(itemPrice(i) * qty)} (${i.category || 'Apparel'})`;
+                }).join('\n');
+
+                const subject = encodeURIComponent('New Order / Quote Request — College N Greek Wear');
+                const body = encodeURIComponent(
+                    `NEW ORDER / QUOTE REQUEST\n\n` +
+                    `=== CUSTOMER ===\n` +
+                    `Name: ${firstName} ${lastName}\n` +
+                    `Email: ${email}\n` +
+                    `Phone: ${phone}\n` +
+                    `Address: ${address}\n\n` +
+                    `=== ORDER ===\n` +
+                    `Type: ${orderType}\n` +
+                    `Delivery: ${delivery}\n` +
+                    `Payment: ${paymentMethod}\n\n` +
+                    `=== ITEMS ===\n${itemLines}\n\n` +
+                    `SUBTOTAL: ${money(subtotal)}\n` +
+                    `SHIPPING: ${money(shipping)}\n` +
+                    `EST. TAX: ${money(tax)}\n` +
+                    `TOTAL: ${money(total)}\n\n` +
+                    `=== NOTES ===\n${notes || 'None'}`
+                );
+
+                window.location.href = 'mailto:info@collegengreekwear.com?subject=' + subject + '&body=' + body;
+
+                setTimeout(() => {
+                    document.getElementById("orderSuccess").style.display = "block";
+                    saveCart([]);
+                    renderCart();
+                    showToast("Order request created. Check your email client.");
+                }, 500);
+            });
+
+            const revealItems = document.querySelectorAll(".reveal, .checkout-card");
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = "1";
+                        entry.target.style.transform = "translateY(0)";
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealItems.forEach(item => {
+                item.style.opacity = "0";
+                item.style.transform = "translateY(24px)";
+                item.style.transition = "0.7s ease";
+                observer.observe(item);
+            });
+
+            window.changeQty = changeQty;
+            window.removeItem = removeItem;
+            window.addItem = addItem;
+            window.renderCheckoutCart = renderCart;
+            renderCart();
+        })();
+    </script>
+  <script src="script.js"></script>
+</body>
+
+</html>

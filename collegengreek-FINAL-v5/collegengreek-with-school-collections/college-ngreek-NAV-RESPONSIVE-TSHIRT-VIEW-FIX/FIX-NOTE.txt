@@ -1,0 +1,1 @@
+Fixed T-shirt front/back/side orientation, updated design-studio navbar/footer to match index.html, added cover image hero, and improved responsive layout.

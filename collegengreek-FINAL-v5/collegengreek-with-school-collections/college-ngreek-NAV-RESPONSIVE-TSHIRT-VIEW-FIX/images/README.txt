@@ -1,0 +1,1 @@
+Put your images in this folder. Suggested names: logo.png, cover-image.jpg, hoodie-1.jpg, tshirt-1.jpg, jacket-1.jpg, joggers-1.jpg, varsity-jacket.jpg, windbreaker.jpg, long-sleeve-tee.jpg, performance-tee.jpg, pullover-hoodie.jpg, zip-hoodie.jpg, crewneck.jpg

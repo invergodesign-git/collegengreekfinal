@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Studio | College N Greek</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="designer.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Greek N College Home">
+        <div class="logo-box logo-image-box">
+          <img src="images/logogreek.png" alt="Greek N College Logo"
+            onerror="this.style.display='none'; this.parentElement.classList.add('show-logo-fallback');" />
+        </div>
+        <div>
+          <h1>College N Greek</h1>
+          <p class="shine-text"
+            style="color:#f1d28a;text-align:center;font-size:clamp(15px,7vw,7px);font-weight:900;line-height:1;margin:0 auto;position:relative;width:fit-content;overflow:hidden;background:linear-gradient(90deg,#d7a84f,#fff0b8,#f1d28a,#a87824);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+            Wear
+          </p>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="school-collections.html">School Collections</a>
+        <a href="custom-apparel.html">Custom Apparel</a>
+        <a href="checkout.html">Checkout<span class="nav-cart-badge" style="display:none;">0</span></a>
+        <a href="index.html#quote">Quote</a>
+      </nav>
+      <a href="design-studio.html" class="btn btn-gold nav-design-btn active">Design Now</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero transparent-cover-hero design-cover-hero">
+      <div class="hero-cover-image">
+        <img src="images/cover image.jpeg" alt="Premium custom apparel cover" onerror="this.style.display='none';" />
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="eyebrow">Premium Greek Apparel Customizer</span>
+        <h2>Create Your Custom <span>College & Greek Apparel</span></h2>
+        <p>Upload artwork, add text, resize, rotate, switch front/back/side views, preview your 3D product, and save
+          your quote request.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#designStudio">Start Designing</a>
+          <a class="btn btn-outline" href="products.html">View Products</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio-page" id="designStudio">
+      <section class="studio-shell">
+        <aside class="studio-card tools-card">
+          <div class="panel-head">
+            <span>01</span>
+            <h2>Design Tools</h2>
+          </div>
+
+          <label for="productType">Product Category</label>
+          <select id="productType">
+            <option value="tshirt">T-Shirt</option>
+            <option value="hoodie">Hoodie</option>
+            <option value="longsleeve">Long Sleeve</option>
+            <option value="polo">Polo Shirt</option>
+            <option value="jacket">Varsity / Fashion Jacket</option>
+            <option value="ziphoodie">Zip Hoodie / Quarter Zip</option>
+            <option value="windbreaker">Windbreaker / Safety Jacket</option>
+            <option value="cap">Hat / Cap</option>
+          </select>
+
+          <label>Garment Color</label>
+          <div class="swatches" id="colorGrid">
+            <button class="swatch active" data-color="#111111" style="--color:#111111" title="Black"></button>
+            <button class="swatch" data-color="#ffffff" style="--color:#ffffff" title="White"></button>
+            <button class="swatch" data-color="#8f1d1d" style="--color:#8f1d1d" title="Crimson"></button>
+            <button class="swatch" data-color="#13233f" style="--color:#13233f" title="Navy"></button>
+            <button class="swatch" data-color="#d9b56d" style="--color:#d9b56d" title="Gold"></button>
+            <button class="swatch" data-color="#555555" style="--color:#555555" title="Grey"></button>
+            <input id="customGarmentColor" type="color" value="#111111" title="Custom garment color" />
+          </div>
+
+          <div class="tool-grid">
+            <button class="gold-btn" id="addTextBtn">Add Text</button>
+            <button class="ghost-btn" id="addLineBtn">Add Line</button>
+            <button class="ghost-btn" id="duplicateBtn">Duplicate</button>
+            <button class="danger-btn" id="deleteBtn">Delete</button>
+          </div>
+
+          <label for="designText">Selected Text</label>
+          <input id="designText" type="text" placeholder="Example: ALPHA 1906" />
+
+          <div class="two-col">
+            <div>
+              <label for="textColor">Text Color</label>
+              <input id="textColor" type="color" value="#d9b56d" />
+            </div>
+            <div>
+              <label for="fontSize">Font Size</label>
+              <input id="fontSize" type="number" value="42" min="8" max="160" />
+            </div>
+          </div>
+
+          <label for="fontFamily">Font Style</label>
+          <select id="fontFamily">
+            <option value="Georgia">Luxury Serif</option>
+            <option value="Arial">Clean Sans</option>
+            <option value="Impact">Bold Athletic</option>
+            <option value="Times New Roman">Classic Greek</option>
+            <option value="Verdana">Modern Wide</option>
+            <option value="Courier New">Block Letter</option>
+          </select>
+
+          <label for="logoUpload">Upload Logo / Artwork</label>
+          <input id="logoUpload" type="file" accept="image/*" />
+
+          <div class="tool-grid">
+            <button class="ghost-btn" id="bringFrontBtn">Bring Front</button>
+            <button class="ghost-btn" id="sendBackBtn">Send Back</button>
+            <button class="ghost-btn" id="clearViewBtn">Clear View</button>
+            <button class="danger-btn" id="clearAllBtn">Clear All</button>
+          </div>
+        </aside>
+
+        <section class="studio-card stage-card">
+          <div class="stage-topbar">
+            <div>
+              <p class="mini-label">Live design canvas</p>
+              <h2 id="previewTitle">T-Shirt Customizer</h2>
+            </div>
+            <div class="view-buttons">
+              <button class="view-btn active" data-view="front">Front</button>
+              <button class="view-btn" data-view="back">Back</button>
+              <button class="view-btn" data-view="side">Side</button>
+            </div>
+          </div>
+
+          <div class="canvas-zone">
+            <div class="shirt-board" id="shirtBoard">
+              <svg class="garment-svg" viewBox="0 0 450 500" aria-hidden="true">
+                <path id="garmentPath"
+                  d="M142 71 C169 52 194 45 225 45 C257 45 281 52 308 71 L380 110 L347 180 L316 161 L316 438 C264 454 185 454 134 438 L134 161 L103 180 L70 110 Z" />
+                <path class="garment-detail" d="M186 58 C198 86 252 86 264 58" />
+              </svg>
+              <canvas id="designCanvas" width="450" height="500"></canvas>
+            </div>
+            <div class="quick-help">
+              <strong>How to edit:</strong> click an object, drag to move, use corner handles to resize, rotate from top
+              handle, then download the PNG when your 3D preview looks correct.
+            </div>
+          </div>
+        </section>
+
+        <aside class="studio-card preview-card">
+          <div class="panel-head">
+            <span>02</span>
+            <h2>3D Preview & Quote</h2>
+          </div>
+
+          <div class="model-box">
+            <div id="threeStage" class="three-stage" aria-label="3D apparel preview"></div>
+          </div>
+          <p class="model-note" id="modelNote">3D model preview is locked. Use Front / Back / Side buttons to rotate.
+            Current view design appears like a stuck print/decal.</p>
+
+          <label for="sizeSelect">Size</label>
+          <select id="sizeSelect">
+            <option>XS</option>
+            <option>S</option>
+            <option selected>M</option>
+            <option>L</option>
+            <option>XL</option>
+            <option>2XL</option>
+            <option>3XL</option>
+            <option>4XL</option>
+          </select>
+
+          <label for="quantity">Quantity</label>
+          <input id="quantity" type="number" min="1" value="12" />
+
+          <div class="summary-box">
+            <p><span>Product</span><strong id="sumProduct">T-Shirt</strong></p>
+            <p><span>Color</span><strong id="sumColor">#111111</strong></p>
+            <p><span>Size</span><strong id="sumSize">M</strong></p>
+            <p><span>Quantity</span><strong id="sumQty">12</strong></p>
+            <p><span>Current View</span><strong id="sumView">Front</strong></p>
+            <p><span>Design Objects</span><strong id="sumDesign">0</strong></p>
+          </div>
+
+          <div class="total-card">
+            <span>Estimated Total</span>
+            <strong id="quoteTotal">$300</strong>
+            <small>Final price depends on print method, embroidery, artwork complexity, and order details.</small>
+          </div>
+
+          <button class="ghost-btn full" id="downloadPng">Download PNG</button>
+          <a id="requestQuote" class="gold-btn full" href="mailto:invergodesign@gmail.com">Request Quote</a>
+          <div id="savedNotice" class="saved-notice">Design saved in browser.</div>
+        </aside>
+      </section>
+
+    </section>
+  </main>
+
+  <footer class="site-footer premium-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand footer-logo-brand" href="index.html" aria-label="College N Greek Home">
+          <div class="logo-box logo-image-box">
+            <img src="images/logogreek.png" alt="College N Greek Logo"
+              onerror="this.style.display='none'; this.parentElement.classList.add('show-logo-fallback');" />
+          </div>
+          <div>
+            <h2>College N Greek</h2>
+            <p>Premium Apparel</p>
+          </div>
+        </a>
+
+        <p class="footer-description">
+          Luxury wholesale apparel for schools, universities, teams, Greek organizations,
+          fitness brands, and custom clothing businesses.
+        </p>
+        <br />
+
+        <a href="design-studio.html" class="btn btn-gold footer-cta">Open Design Studio</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="school-collections.html">School Collections</a>
+        <a href="custom-apparel.html">Custom Apparel</a>
+        <a href="checkout.html">Checkout<span class="nav-cart-badge" style="display:none;">0</span></a>
+        <a href="index.html#quote">Request Quote</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Products</h3>
+        <a href="design-studio.html">Custom T-Shirts</a>
+        <a href="design-studio.html">Premium Hoodies</a>
+        <a href="design-studio.html">Varsity Jackets</a>
+        <a href="design-studio.html">Polo Shirts</a>
+        <a href="design-studio.html">Caps & Hats</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Custom Services</h3>
+        <a href="custom-apparel.html">Bulk Orders</a>
+        <a href="custom-apparel.html">Greek Apparel</a>
+        <a href="custom-apparel.html">Embroidery</a>
+        <a href="custom-apparel.html">Printing</a>
+        <div class="footer-socials">
+          <a href="https://facebook.com/YOURPAGE" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.92 3.78-3.92 1.1 0 2.24.2 2.24.2v2.48H15.2c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22C18.34 21.24 22 17.08 22 12.06z" />
+            </svg>
+          </a>
+
+          <a href="https://wa.me/YOURNUMBER" target="_blank" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.52 3.48A11.8 11.8 0 0 0 12.13 0C5.61 0 .31 5.3.31 11.82c0 2.08.54 4.12 1.58 5.91L.21 23.88l6.3-1.65a11.82 11.82 0 0 0 5.62 1.43h.01c6.52 0 11.82-5.3 11.82-11.82 0-3.16-1.23-6.13-3.44-8.36zM12.14 21.66h-.01a9.83 9.83 0 0 1-5.01-1.37l-.36-.21-3.74.98 1-3.65-.24-.38a9.79 9.79 0 0 1-1.5-5.21c0-5.42 4.42-9.84 9.85-9.84a9.8 9.8 0 0 1 6.96 2.89 9.78 9.78 0 0 1 2.88 6.96c0 5.43-4.42 9.83-9.83 9.83zm5.39-7.36c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z" />
+            </svg>
+          </a>
+
+          <a href="https://instagram.com/YOURUSERNAME" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-2.35a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z" />
+            </svg>
+          </a>
+
+          <a href="https://x.com/YOURUSERNAME" target="_blank" aria-label="X">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M18.9 2H22l-6.78 7.75L23.2 22h-6.24l-4.89-6.39L6.48 22H3.37l7.25-8.29L2.96 2h6.4l4.42 5.84L18.9 2zm-1.09 17.84h1.72L8.41 4.05H6.56l11.25 15.79z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+
+    <br />
+    <div class="container footer-bottom">
+      <p>© 2026 College N Greek. Premium wholesale sportswear.</p>
+      <p>Designed for custom apparel, bulk orders, and luxury brand presentation.</p>
+    </div>
+  </footer>
+
+
+  <script src="script.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="designer.js"></script>
+</body>
+
+</html>
